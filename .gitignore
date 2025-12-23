@@ -1,0 +1,10 @@
+# Binarios
+/bin/
+titan-ledger
+titan-ledger.exe
+
+# Dependencias y entorno
+/vendor/
+.env
+.vscode/
+.DS_Store
