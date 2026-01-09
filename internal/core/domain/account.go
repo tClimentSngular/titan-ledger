@@ -5,12 +5,15 @@ import (
 	"time"
 )
 
-var ErrInsufficientFounds = errors.New("insufficient founds")
+var (
+	ErrInsufficientFounds = errors.New("insufficient founds")
+	ErrInvalidAmount      = errors.New("amount must be positive")
+)
 
 type Account struct {
 	ID        string
 	OwnerName string
-	Balance   float64
+	Balance   int64
 	CreatedAt time.Time
 	UpdatedAt time.Time
 }
@@ -25,18 +28,18 @@ func NewAccount(id, owner string) *Account {
 	}
 }
 
-func (a *Account) Deposit(amount float64) error {
+func (a *Account) Deposit(amount int64) error {
 	if amount <= 0 {
-		return errors.New("amount must be positive")
+		return ErrInvalidAmount
 	}
 	a.Balance += amount
 	a.UpdatedAt = time.Now()
 	return nil
 }
 
-func (a *Account) Withdraw(amount float64) error {
+func (a *Account) Withdraw(amount int64) error {
 	if amount <= 0 {
-		return errors.New("amount must be positive")
+		return ErrInvalidAmount
 	}
 	if a.Balance < amount {
 		return ErrInsufficientFounds
