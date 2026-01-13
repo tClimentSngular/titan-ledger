@@ -19,7 +19,10 @@ func NewAccountService(repo ports.AccountRepository) *AccountService {
 }
 
 func (s *AccountService) CreateAccount(ctx context.Context, id, owner string) (*domain.Account, error) {
-	account := domain.NewAccount(id, owner)
+	account, err := domain.NewAccount(id, owner)
+	if err != nil {
+		return nil, err
+	}
 
 	if err := s.repo.Save(ctx, *account); err != nil {
 		return nil, fmt.Errorf("could not save account: %w", err)
