@@ -6,6 +6,7 @@ import (
 	"net"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 
 	// Importamos tu adaptador con un alias para no confundirlo con la librería oficial
 	grpcAdapter "github.com/tClimentSngular/titan-ledger/internal/adapters/grpc"
@@ -38,6 +39,8 @@ func main() {
 
 	//Y registramos nuestros servicio en el servidor base
 	pb.RegisterLedgerServiceServer(grpcServer, myGrpcServer)
+
+	reflection.Register(grpcServer) //Para que grpcurl vea los servicios
 
 	//5 - ejecución
 	fmt.Printf("🚀 Titan Ledger corriendo en el puerto %s\n", port)
