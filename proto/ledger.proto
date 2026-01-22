@@ -1,5 +1,7 @@
 syntax = "proto3";
 
+package ledger;
+
 // Donde se guarda el código generado
 option go_package = "github.com/tClimentSngular/titan-ledger/internal/adapters/grpc/pb";
 

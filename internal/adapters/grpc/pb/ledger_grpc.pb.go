@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	LedgerService_CreateAccount_FullMethodName = "/LedgerService/CreateAccount"
-	LedgerService_Deposit_FullMethodName       = "/LedgerService/Deposit"
-	LedgerService_Withdraw_FullMethodName      = "/LedgerService/Withdraw"
-	LedgerService_GetAccount_FullMethodName    = "/LedgerService/GetAccount"
+	LedgerService_CreateAccount_FullMethodName = "/ledger.LedgerService/CreateAccount"
+	LedgerService_Deposit_FullMethodName       = "/ledger.LedgerService/Deposit"
+	LedgerService_Withdraw_FullMethodName      = "/ledger.LedgerService/Withdraw"
+	LedgerService_GetAccount_FullMethodName    = "/ledger.LedgerService/GetAccount"
 )
 
 // LedgerServiceClient is the client API for LedgerService service.
@@ -214,7 +214,7 @@ func _LedgerService_GetAccount_Handler(srv interface{}, ctx context.Context, dec
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var LedgerService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "LedgerService",
+	ServiceName: "ledger.LedgerService",
 	HandlerType: (*LedgerServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

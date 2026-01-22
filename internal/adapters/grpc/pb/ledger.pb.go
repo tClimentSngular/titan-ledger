@@ -382,7 +382,7 @@ var File_ledger_proto protoreflect.FileDescriptor
 
 const file_ledger_proto_rawDesc = "" +
 	"\n" +
-	"\fledger.proto\"E\n" +
+	"\fledger.proto\x12\x06ledger\"E\n" +
 	"\x14CreateAccountRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -405,13 +405,13 @@ const file_ledger_proto_rawDesc = "" +
 	"\n" +
 	"owner_name\x18\x02 \x01(\tR\townerName\x12\x18\n" +
 	"\abalance\x18\x03 \x01(\x03R\abalance\"\a\n" +
-	"\x05Empty2\xcd\x01\n" +
-	"\rLedgerService\x12>\n" +
-	"\rCreateAccount\x12\x15.CreateAccountRequest\x1a\x16.CreateAccountResponse\x12\"\n" +
-	"\aDeposit\x12\x0f.DepositRequest\x1a\x06.Empty\x12$\n" +
-	"\bWithdraw\x12\x10.WithdrawRequest\x1a\x06.Empty\x122\n" +
+	"\x05Empty2\x85\x02\n" +
+	"\rLedgerService\x12L\n" +
+	"\rCreateAccount\x12\x1c.ledger.CreateAccountRequest\x1a\x1d.ledger.CreateAccountResponse\x120\n" +
+	"\aDeposit\x12\x16.ledger.DepositRequest\x1a\r.ledger.Empty\x122\n" +
+	"\bWithdraw\x12\x17.ledger.WithdrawRequest\x1a\r.ledger.Empty\x12@\n" +
 	"\n" +
-	"GetAccount\x12\x12.GetAccountRequest\x1a\x10.AccountResponseBCZAgithub.com/tClimentSngular/titan-ledger/internal/adapters/grpc/pbb\x06proto3"
+	"GetAccount\x12\x19.ledger.GetAccountRequest\x1a\x17.ledger.AccountResponseBCZAgithub.com/tClimentSngular/titan-ledger/internal/adapters/grpc/pbb\x06proto3"
 
 var (
 	file_ledger_proto_rawDescOnce sync.Once
@@ -427,23 +427,23 @@ func file_ledger_proto_rawDescGZIP() []byte {
 
 var file_ledger_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_ledger_proto_goTypes = []any{
-	(*CreateAccountRequest)(nil),  // 0: CreateAccountRequest
-	(*CreateAccountResponse)(nil), // 1: CreateAccountResponse
-	(*DepositRequest)(nil),        // 2: DepositRequest
-	(*WithdrawRequest)(nil),       // 3: WithdrawRequest
-	(*GetAccountRequest)(nil),     // 4: GetAccountRequest
-	(*AccountResponse)(nil),       // 5: AccountResponse
-	(*Empty)(nil),                 // 6: Empty
+	(*CreateAccountRequest)(nil),  // 0: ledger.CreateAccountRequest
+	(*CreateAccountResponse)(nil), // 1: ledger.CreateAccountResponse
+	(*DepositRequest)(nil),        // 2: ledger.DepositRequest
+	(*WithdrawRequest)(nil),       // 3: ledger.WithdrawRequest
+	(*GetAccountRequest)(nil),     // 4: ledger.GetAccountRequest
+	(*AccountResponse)(nil),       // 5: ledger.AccountResponse
+	(*Empty)(nil),                 // 6: ledger.Empty
 }
 var file_ledger_proto_depIdxs = []int32{
-	0, // 0: LedgerService.CreateAccount:input_type -> CreateAccountRequest
-	2, // 1: LedgerService.Deposit:input_type -> DepositRequest
-	3, // 2: LedgerService.Withdraw:input_type -> WithdrawRequest
-	4, // 3: LedgerService.GetAccount:input_type -> GetAccountRequest
-	1, // 4: LedgerService.CreateAccount:output_type -> CreateAccountResponse
-	6, // 5: LedgerService.Deposit:output_type -> Empty
-	6, // 6: LedgerService.Withdraw:output_type -> Empty
-	5, // 7: LedgerService.GetAccount:output_type -> AccountResponse
+	0, // 0: ledger.LedgerService.CreateAccount:input_type -> ledger.CreateAccountRequest
+	2, // 1: ledger.LedgerService.Deposit:input_type -> ledger.DepositRequest
+	3, // 2: ledger.LedgerService.Withdraw:input_type -> ledger.WithdrawRequest
+	4, // 3: ledger.LedgerService.GetAccount:input_type -> ledger.GetAccountRequest
+	1, // 4: ledger.LedgerService.CreateAccount:output_type -> ledger.CreateAccountResponse
+	6, // 5: ledger.LedgerService.Deposit:output_type -> ledger.Empty
+	6, // 6: ledger.LedgerService.Withdraw:output_type -> ledger.Empty
+	5, // 7: ledger.LedgerService.GetAccount:output_type -> ledger.AccountResponse
 	4, // [4:8] is the sub-list for method output_type
 	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
