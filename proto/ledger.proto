@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+// Donde se guarda el código generado
+option go_package = "github.com/tClimentSngular/titan-ledger/internal/adapters/grpc/pb";
+
+// Servicios(acciones diponibles)
+service LedgerService {
+    rpc CreateAccount (CreateAccountRequest) returns (CreateAccountResponse);
+    rpc Deposit (DepositRequest) returns (Empty);
+    rpc Withdraw (WithdrawRequest) returns (Empty);
+    rpc GetAccount (GetAccountRequest) returns (AccountResponse);
+}
+
+// Mensajes
+message CreateAccountRequest {
+    string id = 1;
+    string owner_name = 2;
+}
+
+message CreateAccountResponse {
+    string id = 1;
+    string owner_name = 2;
+    int64 balance = 3;
+}
+
+message DepositRequest {
+    string id = 1;
+    int64 amount = 2;
+}
+
+message WithdrawRequest {
+    string id = 1;
+    int64 amount = 2;
+}
+
+message GetAccountRequest {
+    string id = 1;
+}
+
+message AccountResponse {
+    string id = 1;
+    string owner_name = 2;
+    int64 balance = 3;
+}
+
+message Empty {}
+
+
+
