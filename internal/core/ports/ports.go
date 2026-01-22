@@ -12,7 +12,7 @@ type AccountRepository interface {
 }
 
 type AccountService interface {
-	CreateAccount(ctx context.Context, owner string) (*domain.Account, error)
+	CreateAccount(ctx context.Context, id, owner string) (*domain.Account, error)
 	GetAccount(ctx context.Context, id string) (*domain.Account, error)
 	Deposit(ctx context.Context, id string, amount int64) error
 	Withdraw(ctx context.Context, id string, amount int64) error
