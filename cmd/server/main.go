@@ -25,7 +25,14 @@ func main() {
 	}
 
 	// 1 - Inicialización de los adaptadores
-	repo := repository.NewMemAccountRepository()
+	// Cambiamos de un repo en memoria a otro en postgreSQL
+	//repo := repository.NewMemAccountRepository()
+	connStr := "postgres://titan:secret@localhost:5432/ledger_db"
+	repo, err := repository.NewPostgresRepository(connStr)
+	if err != nil {
+		log.Fatalf("Fallo al conectarse a la BBDD: %v", err)
+	}
+	log.Println("✅ Conectado a Postgres y tabla asegurada.")
 
 	// 2 - Inyección de dependencias - Cabelado. Le pasamos el repo que hemos definido
 	accountService := services.NewAccountService(repo)
