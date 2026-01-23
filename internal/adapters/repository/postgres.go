@@ -71,7 +71,7 @@ func (r *PostgresRepository) GetByID(ctx context.Context, id string) (*domain.Ac
 		if err == sql.ErrNoRows {
 			return nil, fmt.Errorf("account not found")
 		}
-		return nil, fmt.Errorf("failed to find account: %w", err)
+		return nil, domain.ErrNotFound
 	}
 	return &account, nil
 }

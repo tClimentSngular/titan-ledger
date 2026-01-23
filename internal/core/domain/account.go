@@ -1,13 +1,7 @@
 package domain
 
 import (
-	"errors"
 	"time"
-)
-
-var (
-	ErrInsufficientFounds = errors.New("insufficient founds")
-	ErrInvalidAmount      = errors.New("amount must be positive")
 )
 
 type Account struct {
@@ -20,10 +14,10 @@ type Account struct {
 
 func NewAccount(id, owner string) (*Account, error) {
 	if id == "" {
-		return nil, errors.New("account ID cannot be empty")
+		return nil, ErrAccountIDEmpty
 	}
 	if owner == "" {
-		return nil, errors.New("account owner cannot be empty")
+		return nil, ErrOwnerNameEmpty
 	}
 	return &Account{
 		ID:        id,
@@ -48,7 +42,7 @@ func (a *Account) Withdraw(amount int64) error {
 		return ErrInvalidAmount
 	}
 	if a.Balance < amount {
-		return ErrInsufficientFounds
+		return ErrInsufficientFunds
 	}
 	a.Balance -= amount
 	a.UpdatedAt = time.Now()
